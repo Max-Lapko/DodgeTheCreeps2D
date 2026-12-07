@@ -1,0 +1,24 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores (legacy Godot 3, safe to keep)
+.import/
+export.cfg
+export_presets.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores (C# projects)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Build / Export folders (adjust if your export directory is named differently)
+builds/
+export/
+exports/
+
+# OS-generated files
+.DS_Store
+Thumbs.db

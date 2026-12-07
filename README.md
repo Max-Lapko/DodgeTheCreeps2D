@@ -20,4 +20,4 @@ Control the player character to evade incoming enemies ("creeps") for as long as
 ### Running the Project
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/your-username/dodge-the-creeps-2d.git](https://github.com/your-username/dodge-the-creeps-2d.git)
+   git clone [https://github.com/Max-Lapko/DodgeTheCreeps2D.git](https://github.com/Max-Lapko/DodgeTheCreeps2D.git)
