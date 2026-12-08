@@ -18,11 +18,14 @@ func new_game():
 	$HUD.show_message("Get Ready")
 	$Player.start($StartPosition.position)
 	$StartTimer.start()
+	$BGM.play()
 
 func game_over() -> void:
 	$ScoreTimer.stop()
 	$MobTimer.stop()
 	$HUD.show_game_over()
+	$BGM.stop()
+	$DeathSound.play()
 
 func _on_mob_timer_timeout() -> void:
 	var mob = mob_scene.instantiate()

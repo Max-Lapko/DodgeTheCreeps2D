@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://06dv4hxss410" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cmdwh47p1y0oh" path="res://mob.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://gknrbruh0oam" path="res://hud.tscn" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://d133o6qa4nj3i" path="res://art/House In a Forest Loop.ogg" id="5_7mycd"]
+[ext_resource type="AudioStream" uid="uid://bb3o1knaoopda" path="res://art/gameover.wav" id="5_lquwl"]
 
 [sub_resource type="Curve2D" id="Curve2D_0xm2m"]
 _data = {
@@ -14,6 +16,14 @@ point_count = 5
 [node name="Main" type="Node" unique_id=845273433]
 script = ExtResource("1_h2yge")
 mob_scene = ExtResource("2_1bvp3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1098851418]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5025086, 0.7995078, 0.51499116, 1)
 
 [node name="Player" parent="." unique_id=920935190 instance=ExtResource("1_ig7tw")]
 
@@ -35,6 +45,15 @@ curve = SubResource("Curve2D_0xm2m")
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1057237159]
 
 [node name="HUD" parent="." unique_id=986549990 instance=ExtResource("4_1bvp3")]
+
+[node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=732603529]
+stream = ExtResource("5_7mycd")
+volume_db = -12.0
+parameters/looping = true
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=2005110664]
+stream = ExtResource("5_lquwl")
+volume_db = -10.0
 
 [connection signal="hit" from="Player" to="." method="game_over"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
