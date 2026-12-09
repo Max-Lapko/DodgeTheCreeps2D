@@ -1,11 +1,17 @@
 extends Node
 
 @export var mob_scene: PackedScene
-var score
+const SAVE_PATH = "user://savedata.json"
+var save_data: Dictionary = {
+	"best_score": 0
+	}
+var score: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	load_save_data()
+	var best_score: int = save_data.get("best_score")
+	$HUD.update_best_score(best_score)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -23,6 +29,13 @@ func new_game():
 
 func game_over() -> void:
 	$ScoreTimer.stop()
+	
+	var best_score: int = save_data.get("best_score")
+	if score > best_score:
+		save_data.set("best_score", score)
+		$HUD.update_best_score(score)
+	
+	update_save_data()
 	$MobTimer.stop()
 	$HUD.show_game_over()
 	$BGM.stop()
@@ -51,3 +64,20 @@ func _on_score_timer_timeout() -> void:
 func _on_start_timer_timeout() -> void:
 	$MobTimer.start()
 	$ScoreTimer.start()
+
+func load_save_data() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return #No save file yet
+	
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file:
+		var json_string := file.get_as_text()
+		var parsed_data = JSON.parse_string(json_string)
+		
+		if parsed_data is Dictionary:
+			save_data.merge(parsed_data, true)
+
+func update_save_data() -> void:
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify(save_data))
