@@ -6,23 +6,35 @@ var save_data: Dictionary = {
 	"best_score": 0
 	}
 var score: int
+const difficulty_options: Dictionary = {
+	"Easy": {"lives": 5, "enemy_projectiles": false},
+	"Standart": {"lives": 1, "enemy_projectiles": false},
+	"Ultranighmare": {"lives": 1, "enemy_projectiles": true}
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	load_save_data()
 	var best_score: int = save_data.get("best_score")
 	$HUD.update_best_score(best_score)
+	$HUD.toggle_player_lives(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
-func new_game():
+func new_game(difficulty: String):
 	score = 0
 	get_tree().call_group("mobs", "queue_free")
 	$HUD.update_score(score)
 	$HUD.show_message("Get Ready")
-	$Player.start($StartPosition.position)
+	
+	var playerLives: int = difficulty_options[difficulty]["lives"]
+	$Player.start($StartPosition.position, playerLives)
+	
+	$HUD.update_player_lives(playerLives)
+	$HUD.toggle_player_lives(true)
+	
 	$StartTimer.start()
 	$DeathSound.stop()
 	$BGM.play()
@@ -37,6 +49,7 @@ func game_over() -> void:
 	
 	update_save_data()
 	$MobTimer.stop()
+	$HUD.toggle_player_lives(false)
 	$HUD.show_game_over()
 	$BGM.stop()
 	$DeathSound.play()
@@ -81,3 +94,6 @@ func update_save_data() -> void:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(save_data))
+
+func _on_player_hit(lives_left: int) -> void:
+	$HUD.update_player_lives(lives_left)

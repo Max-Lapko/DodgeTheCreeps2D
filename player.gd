@@ -1,8 +1,12 @@
 extends Area2D
 
-signal hit
+signal hit(lives_left: int)
+signal death
 
 @export var speed = 400 # How fast the player will move (pixels/sec)
+var player_health: int = 5
+const i_frames = 2 # Invulnerability (seconds)
+var current_i_frames: float
 var screen_size # Size of the game window
 
 # Called when the node enters the scene tree for the first time.
@@ -44,12 +48,30 @@ func _process(delta: float) -> void:
 		$AnimatedSprite2D.flip_h = velocity.x < 0
 		$AnimatedSprite2D.flip_v = velocity.y > 0
 
-func start(pos):
+func start(pos, lives):
 	position = pos
+	player_health = lives
 	show()
 	$CollisionShape2D.disabled = false
 
 func _on_body_entered(_body: Node2D) -> void:
-	hide() # Player disappears after being hit.
-	hit.emit()
-	$CollisionShape2D.set_deferred("disabled", true)
+	player_health -= 1
+	hit.emit(player_health)
+	
+	if player_health <= 0:
+		hide() # Player disappears after being hit.
+		death.emit()
+		$CollisionShape2D.set_deferred("disabled", true)
+	else:
+		current_i_frames = i_frames
+		$CollisionShape2D.set_deferred("disabled", true)
+		$InvulnerabilityTimer.start()
+
+func _on_invulnerability_timer_timeout() -> void:
+	current_i_frames -= $InvulnerabilityTimer.wait_time
+	if current_i_frames >= 0:
+		$AnimatedSprite2D.visible = !$AnimatedSprite2D.visible
+		$InvulnerabilityTimer.start()
+	else:
+		$AnimatedSprite2D.visible = true
+		$CollisionShape2D.set_deferred("disabled", false)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rjas5uctvj6a" path="res://hud.gd" id="1_64ctp"]
 [ext_resource type="FontFile" uid="uid://bw6yjl71ow2nb" path="res://fonts/Xolonium-Regular.ttf" id="2_8sq4i"]
+[ext_resource type="Texture2D" uid="uid://blmdijua7fe4" path="res://art/heart.png" id="3_8sq4i"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_7mycd"]
 action = &"start_game"
@@ -34,9 +35,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -240.0
-offset_top = -79.5
+offset_top = -240.0
 offset_right = 240.0
-offset_bottom = 79.5
+offset_bottom = -81.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_8sq4i")
@@ -73,14 +74,85 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -111.5
-offset_top = 90.0
+offset_top = -70.0
 offset_right = 111.5
-offset_bottom = 129.0
+offset_bottom = -31.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_8sq4i")
 theme_override_font_sizes/font_size = 32
 text = "Best score: 0"
 
+[node name="DifficultyOptions" type="OptionButton" parent="." unique_id=456765808]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 228.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 32
+selected = 0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Standart"
+popup/item_1/id = 1
+popup/item_2/text = "Ultranighmare"
+popup/item_2/id = 2
+
+[node name="DifficultyLabel" type="Label" parent="." unique_id=600596801]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.5
+offset_top = -20.0
+offset_right = -44.5
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 32
+text = "Difficulty:"
+
+[node name="DifficultyDescriptionLabel" type="Label" parent="." unique_id=76532762]
+custom_maximum_size = Vector2(440, 150)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 20.0
+offset_top = 60.0
+offset_right = -20.0
+offset_bottom = 183.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 32
+text = "Easy: You have 5 lives till you lose. Enemies do not shoot projectiles"
+autowrap_mode = 2
+
+[node name="HeartSprite" type="Sprite2D" parent="." unique_id=1469833145]
+position = Vector2(40, 40)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("3_8sq4i")
+
+[node name="PlayerLivesLabel" type="Label" parent="." unique_id=661060767]
+offset_left = 75.0
+offset_top = 8.0
+offset_right = 115.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 48
+text = "0"
+
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
+[connection signal="item_selected" from="DifficultyOptions" to="." method="_on_difficulty_options_item_selected"]
