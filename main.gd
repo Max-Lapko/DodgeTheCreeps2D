@@ -18,6 +18,7 @@ func new_game():
 	$HUD.show_message("Get Ready")
 	$Player.start($StartPosition.position)
 	$StartTimer.start()
+	$DeathSound.stop()
 	$BGM.play()
 
 func game_over() -> void:

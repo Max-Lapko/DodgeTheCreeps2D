@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cmdwh47p1y0oh" path="res://mob.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://gknrbruh0oam" path="res://hud.tscn" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://d133o6qa4nj3i" path="res://art/House In a Forest Loop.ogg" id="5_7mycd"]
-[ext_resource type="AudioStream" uid="uid://bb3o1knaoopda" path="res://art/gameover.wav" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://dtf3pb2p78a43" path="res://art/Metal_Gear_Solid_Game_Over.ogg" id="6_7mycd"]
 
 [sub_resource type="Curve2D" id="Curve2D_0xm2m"]
 _data = {
@@ -52,7 +52,7 @@ volume_db = -12.0
 parameters/looping = true
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=2005110664]
-stream = ExtResource("5_lquwl")
+stream = ExtResource("6_7mycd")
 volume_db = -10.0
 
 [connection signal="hit" from="Player" to="." method="game_over"]

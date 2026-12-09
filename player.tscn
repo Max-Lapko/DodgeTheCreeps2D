@@ -2,12 +2,25 @@
 
 [ext_resource type="Texture2D" uid="uid://cvashvtggyhxh" path="res://art/playerGrey_up1.png" id="1_hqtel"]
 [ext_resource type="Script" uid="uid://diwfwu8tktkhb" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://c6q2x0c0skiaq" path="res://art/playerGrey_diagonal1.png" id="2_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://bbrclq7usjlf4" path="res://art/playerGrey_up2.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://bp2mer0635doq" path="res://art/playerGrey_walk1.png" id="3_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://b6m05trlom4fc" path="res://art/playerGrey_diagonal2.png" id="3_dw050"]
 [ext_resource type="Texture2D" uid="uid://boectkgjxeljv" path="res://art/playerGrey_walk2.png" id="4_1jxqw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hk6kf"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dw050")
+}],
+"loop": 1,
+"name": &"diagonal",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_hqtel")
@@ -42,7 +55,7 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=522738674]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_hk6kf")
-animation = &"walk"
+animation = &"diagonal"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=77687959]
 shape = SubResource("CapsuleShape2D_hk6kf")

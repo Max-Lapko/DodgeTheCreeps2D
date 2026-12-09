@@ -32,12 +32,16 @@ func _process(delta: float) -> void:
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 	
-	if velocity.x != 0:
+	if velocity.x != 0 and velocity.y == 0:
 		$AnimatedSprite2D.animation = "walk"
 		$AnimatedSprite2D.flip_v = false
 		$AnimatedSprite2D.flip_h = velocity.x < 0
-	if velocity.y != 0:
+	if velocity.y != 0 and velocity.x == 0:
 		$AnimatedSprite2D.animation = "up"
+		$AnimatedSprite2D.flip_v = velocity.y > 0
+	if velocity.x != 0 and velocity.y != 0:
+		$AnimatedSprite2D.animation = "diagonal"
+		$AnimatedSprite2D.flip_h = velocity.x < 0
 		$AnimatedSprite2D.flip_v = velocity.y > 0
 
 func start(pos):
