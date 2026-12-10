@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-signal start_game(difficulty: String)
+signal start_game()
+signal difficulty_updated(difficulty: String)
 
 const best_score_string = "Best score: {best_score}"
 const difficulty_options: Dictionary = {
@@ -42,6 +43,12 @@ func update_score(score):
 func update_best_score(best_score):
 	$BestScoreLabel.text = best_score_string.format({"best_score": str(best_score)})
 
+func update_difficulty(difficulty):
+	current_difficulty_option = difficulty
+	for i in range($DifficultyOptions.item_count):
+		if $DifficultyOptions.get_item_text(i) == difficulty:
+			$DifficultyOptions.select(i)
+
 func update_player_lives(lives):
 	$PlayerLivesLabel.text = str(lives)
 
@@ -55,7 +62,7 @@ func _on_start_button_pressed() -> void:
 	$DifficultyLabel.hide()
 	$DifficultyDescriptionLabel.hide()
 	$DifficultyOptions.hide()
-	start_game.emit(current_difficulty_option)
+	start_game.emit()
 
 func _on_message_timer_timeout() -> void:
 	$Message.hide()
@@ -67,3 +74,4 @@ func _on_message_timer_timeout() -> void:
 func _on_difficulty_options_item_selected(index: int) -> void:
 	current_difficulty_option = $DifficultyOptions.get_item_text(index)
 	$DifficultyDescriptionLabel.text = difficulty_options[current_difficulty_option]
+	difficulty_updated.emit(current_difficulty_option)
